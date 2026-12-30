@@ -100,7 +100,7 @@ model SolarRadiation
   //           Instances of other Classes
   // _____________________________________________
 
-   TransiEnt.Producer.Heat.SolarThermal.Base.IrradianceOnATiltedSurface[4] irrTilt(redeclare TransiEnt.Producer.Heat.SolarThermal.Base.Skymodel_isotropicDiffuse skymodel(
+   TransiEnt.Producer.Heat.SolarThermal.Base.IrradianceOnATiltedSurface[4] irrTilt(redeclare model Skymodel = TransiEnt.Producer.Heat.SolarThermal.Base.Skymodel_isotropicDiffuse, skymodel(
    each longitude_local=longitude_local,
    each longitude_standard=longitude_standard,
    each latitude=latitude,

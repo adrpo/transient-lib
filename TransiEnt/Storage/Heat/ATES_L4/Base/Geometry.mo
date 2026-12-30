@@ -15,26 +15,26 @@ model Geometry "With Function Discretization the necessary geometry values are c
   parameter Integer N_z = if setting.optimized_grid then setting.N_z else sum(setting.H_GS_VA)  "number of vertical control volumes";
   parameter Integer N_z_c = if setting.optimized_grid then setting.N_z_c else sum(setting.H_GS_VC)  "number of vertical control volumes for the confining layers";
 
-  parameter SI.Area A_s[N_r,N_z](fixed=false) "outer surface area of control volumes";
-  parameter SI.Area A_q[N_r](fixed=false) "cross-section area of control volumes";
-  parameter SI.Volume V[N_r,N_z](fixed=false) "size of control volumes";
-  parameter SI.Length r[N_r](fixed=false) "radius of the outer edge of the control volumes to well";
-  parameter SI.Length r_r[N_r,N_z](fixed=false) "radius of the center of the control volumes to well";
-  parameter SI.Area A_s_Cu[N_r,N_z_c](fixed=false) "outer surface area of control volumes of upper aquitard";
-  parameter SI.Volume V_Cu[N_r,N_z_c](fixed=false) "size of control volumes of upper aquitard";
-  parameter SI.Area A_s_Cd[N_r,N_z_c](fixed=false) "outer surface area of control volumes of lower aquitard";
-  parameter SI.Volume V_Cd[N_r,N_z_c](fixed=false) "size of control volumes of lower aquitard";
-  parameter SI.Length z_A[N_r,N_z](fixed=false) "heights of control volumes in aquifer";
-  parameter SI.Length z_Cu[N_r,N_z_c](fixed=false) "heights of control volumes in upper layer aquitard";
-  parameter SI.Length z_Cd[N_r,N_z_c](fixed=false) "heights of control volumes in lower layer aquitard";
-  parameter SI.Length r_r_c[N_r,N_z_c](fixed=false) "radius of the center of the control volumes to well in aquitard";
+  parameter SI.Area A_s[N_r,N_z](each fixed=false) "outer surface area of control volumes";
+  parameter SI.Area A_q[N_r](each fixed=false) "cross-section area of control volumes";
+  parameter SI.Volume V[N_r,N_z](each fixed=false) "size of control volumes";
+  parameter SI.Length r[N_r](each fixed=false) "radius of the outer edge of the control volumes to well";
+  parameter SI.Length r_r[N_r,N_z](each fixed=false) "radius of the center of the control volumes to well";
+  parameter SI.Area A_s_Cu[N_r,N_z_c](each fixed=false) "outer surface area of control volumes of upper aquitard";
+  parameter SI.Volume V_Cu[N_r,N_z_c](each fixed=false) "size of control volumes of upper aquitard";
+  parameter SI.Area A_s_Cd[N_r,N_z_c](each fixed=false) "outer surface area of control volumes of lower aquitard";
+  parameter SI.Volume V_Cd[N_r,N_z_c](each fixed=false) "size of control volumes of lower aquitard";
+  parameter SI.Length z_A[N_r,N_z](each fixed=false) "heights of control volumes in aquifer";
+  parameter SI.Length z_Cu[N_r,N_z_c](each fixed=false) "heights of control volumes in upper layer aquitard";
+  parameter SI.Length z_Cd[N_r,N_z_c](each fixed=false) "heights of control volumes in lower layer aquitard";
+  parameter SI.Length r_r_c[N_r,N_z_c](each fixed=false) "radius of the center of the control volumes to well in aquitard";
 
-  parameter Integer R_GS_H_opt[N_r]( fixed=false) "new calculated vector with lot of 1";
-  parameter SI.Length dx_GS_opt[N_r]( fixed=false) "vector of optimized radial discretization";
-  parameter Integer H_GS_VA_opt[N_z]( fixed=false) "new calculated vector with lot of 1";
-  parameter SI.Length dz_GS_A_opt[N_z]( fixed=false) "vector of optimized vertical discretization";
-  parameter Integer H_GS_VC_opt[N_z_c]( fixed=false) "new calculated vector with lot of 1";
-  parameter SI.Length dz_GS_C_opt[N_z_c]( fixed=false) "vector of vertical discretization in adjacend layers";
+  parameter Integer R_GS_H_opt[N_r]( each fixed=false) "new calculated vector with lot of 1";
+  parameter SI.Length dx_GS_opt[N_r]( each fixed=false) "vector of optimized radial discretization";
+  parameter Integer H_GS_VA_opt[N_z]( each fixed=false) "new calculated vector with lot of 1";
+  parameter SI.Length dz_GS_A_opt[N_z]( each fixed=false) "vector of optimized vertical discretization";
+  parameter Integer H_GS_VC_opt[N_z_c]( each fixed=false) "new calculated vector with lot of 1";
+  parameter SI.Length dz_GS_C_opt[N_z_c]( each fixed=false) "vector of vertical discretization in adjacend layers";
 
 //   parameter SI.Length R = r[N_r] "total radius of the discretized aquifer";
 //   parameter SI.Length H_a = sum(z_A[1,:])/N_z "total height of the discretized aquifer";

@@ -36,12 +36,7 @@ model GasGridHamburg "High pressure gas grid of Hamburg"
   outer TransiEnt.SimCenter simCenter;
   outer TransiEnt.ModelStatistics modelStatistics;
 
-  outer TransiEnt.Basics.Records.PipeParameter ringPipes(
-    N_pipes=12,
-    m_flow_nom={15.30774663,15.30774663,15.30774663,7.480851372,4.642372591,15.43961893,31.38857892,16.18618504,0.648491321,21.06612849,0,46.82819785},
-    Delta_p_nom(displayUnit="Pa") = {51073.13122,37320.21958,37320.21958,65318.84345,15753.31034,240262.342,422986.3228,420328.1906,761.4519462,740174.5742,0,793880.8938},
-    length={2353.4,9989.1,10203.5,11846.6,7285.6,10878.7,4420.5,11961.1,10915.2,13932.2,28366.9,16710},
-    diameter(displayUnit="mm") = {0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.5}) annotation (Placement(transformation(extent={{-280,-160},{-260,-140}})));
+  outer TransiEnt.Basics.Records.PipeParameter ringPipes annotation (Placement(transformation(extent={{-280,-160},{-260,-140}})));
 
   // _____________________________________________
   //

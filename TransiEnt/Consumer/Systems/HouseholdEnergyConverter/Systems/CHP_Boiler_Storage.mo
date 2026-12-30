@@ -99,8 +99,8 @@ model CHP_Boiler_Storage "CHP unit, thermal storage and gas boiler"
     change_sign=true,
     useGasPort=useGasPort,
     P_el_n=P_el_n_CHP,
-    redeclare TransiEnt.Basics.Interfaces.Electrical.ApparentPowerPort epp,
-    redeclare TransiEnt.Components.Boundaries.Electrical.ApparentPower.ApparentPower Power(useInputConnectorQ=false, useCosPhi=false),
+    redeclare connector PowerPortModel = TransiEnt.Basics.Interfaces.Electrical.ApparentPowerPort,
+    redeclare model PowerBoundaryModel = TransiEnt.Components.Boundaries.Electrical.ApparentPower.ApparentPower (useInputConnectorQ=false, useCosPhi=false),
     eta_el=P_el_n_CHP/(P_el_n_CHP + Q_flow_n_CHP)*eta_CHP,
     eta_th=Q_flow_n_CHP/(P_el_n_CHP + Q_flow_n_CHP)*eta_CHP) annotation (Placement(transformation(extent={{-2,-18},{18,2}})));
 

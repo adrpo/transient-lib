@@ -93,7 +93,7 @@ model PumpVLE_L1_simple "A pump for VLE mixtures with a volume flow rate dependi
     powerIn=0,
     powerOut_elMech=0,
     powerOut_th=0,
-    powerAux=P_drive) if contributeToCycleSummary;
+    powerAux=P_el) if contributeToCycleSummary;
   extends ClaRa.Basics.Icons.ComplexityLevel(complexity="L1");
   TransiEnt.Basics.Interfaces.General.PressureDifferenceIn dp_in
  if use_Delta_p_input "Prescribed pressure increase"

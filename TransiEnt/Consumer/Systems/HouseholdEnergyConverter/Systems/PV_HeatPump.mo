@@ -206,8 +206,8 @@ model PV_HeatPump "PV + Heatpump with thermal storage"
     eta=eta_Heater,
     useFluidPorts=false,
     usePowerPort=true,
-    redeclare TransiEnt.Basics.Interfaces.Electrical.ApparentPowerPort epp,
-    redeclare TransiEnt.Components.Boundaries.Electrical.ApparentPower.ApparentPower powerBoundary(
+    redeclare connector PowerPortModel = TransiEnt.Basics.Interfaces.Electrical.ApparentPowerPort,
+    redeclare model PowerBoundaryModel = TransiEnt.Components.Boundaries.Electrical.ApparentPower.ApparentPower (
       useInputConnectorQ=false,
       useCosPhi=false,
       cosphi_boundary=0.99) "PowerBoundary for ApparentPowerPort") annotation (Placement(transformation(extent={{34,-76},{54,-56}})));

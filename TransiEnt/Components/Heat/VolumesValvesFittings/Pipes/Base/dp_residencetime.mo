@@ -122,7 +122,7 @@ equation
     time,
     x/length,
     noEvent(v_water >= 0),
-    {1/v_nom,1.0},
+    {0.0,1.0},
     {if calc_initial_dstrb then -((Modelica.Constants.pi*(1/4))*diameter_i^2*rho*cp_w) else 0,if calc_initial_dstrb then -((Modelica.Constants.pi*(1/4))*diameter_i^2*rho*cp_w) else 0});
   // x normalised
   residence_time_nom = min(36000, time - time_flow);
@@ -134,7 +134,7 @@ equation
     inStream(waterPortOut.h_outflow),
     x/length,
     noEvent(v_water >= 0),
-    {1/v_nom,1.0},
+    {0.0,1.0},
     {h_start_out,h_start_out});
 
   // Conservation equations
