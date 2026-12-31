@@ -342,7 +342,7 @@ public
   // _____________________________________________
 
 protected
-  SI.Temperature T[geo.N_cv](start=T_start_internal,min=253.15, max=1273.15, each stateSelect=StateSelect.prefer) "Cell Temperature";
+  SI.Temperature T[geo.N_cv](start=T_start_internal,each min=253.15, each max=1273.15, each stateSelect=StateSelect.prefer) "Cell Temperature";
 
   SI.EnthalpyMassSpecific h[geo.N_cv](start=h_start) "Cell fluid enthalpy";
 

@@ -103,12 +103,12 @@ model MethanatorBlock_equilibrium_L2 "model of a methanation block"
   Modelica.Units.SI.AbsolutePressure Delta_p;
   Modelica.Units.SI.MolarFlowRate Ftotal_1(start=1) "output total molar flow";
   Modelica.Units.SI.MolarFlowRate Ftotal_0 "input total molar flow";
-  Modelica.Units.SI.MolarFlowRate F_0[6](min=0, start={100,100,100,100,100,100}) "input molar flow";
-  Modelica.Units.SI.MolarFlowRate F_1[6](min=0, start={100,100,100,100,100,100}) "output molar flow";
+  Modelica.Units.SI.MolarFlowRate F_0[6](each min=0, start={100,100,100,100,100,100}) "input molar flow";
+  Modelica.Units.SI.MolarFlowRate F_1[6](each min=0, start={100,100,100,100,100,100}) "output molar flow";
   Modelica.Units.SI.MolarMass M[6] "vector of molar masses";
   Modelica.Units.SI.MassFraction wt_1[6](
-    min=0,
-    max=1,
+    each min=0,
+    each max=1,
     start={0.1,0.1,0.1,0.1,0.1,0.1}) "weight fraction of output";                                               //1:H2,2:CO,3:CO2,4:H2O,5:CH4,5:N2
   Modelica.Units.SI.MassFraction wt_0[6] "weight fraction of input";
   Modelica.Units.SI.MassFraction wt_0_5[5];

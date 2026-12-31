@@ -64,7 +64,7 @@ model LoadSmoothingElectricStorage "Storage model including a replaceable storag
 <p><b><span style=\"font-family: MS Shell Dlg 2; color: #008000;\">10. Version History</span></b></p>
 <p><span style=\"font-family: MS Shell Dlg 2;\">Model created by Pascal Dubucq (dubucq@tuhh.de) on 01.10.2014</span></p>
 </html>"));
-  replaceable TransiEnt.Components.Statistics.ConfigurationData.StorageCostSpecs.PartialStorageCostSpecs CostModel "Cost statistics model" annotation (choicesAllMatching=true);
+  replaceable model CostModel = TransiEnt.Components.Statistics.ConfigurationData.StorageCostSpecs.PartialStorageCostSpecs constrainedby TransiEnt.Components.Statistics.ConfigurationData.StorageCostSpecs.PartialStorageCostSpecs "Cost statistics model" annotation (choicesAllMatching=true);
 
   // _____________________________________________
   //
@@ -82,7 +82,7 @@ model LoadSmoothingElectricStorage "Storage model including a replaceable storag
   // _____________________________________________
 
   Base.GenericElectricStorage Storage(final StorageModelParams=StorageModelParams, redeclare model StationaryLossModel = StationaryLossModel,
-    final CostModel=CostModel)              annotation (Placement(transformation(extent={{28,-22},{72,20}})));
+    redeclare model CostModel = CostModel)              annotation (Placement(transformation(extent={{28,-22},{72,20}})));
   Controller.LoadSmoothingController loadSmoothingController(P_max_unload=StorageModelParams.P_max_unload, P_max_load=StorageModelParams.P_max_load)
                                                              annotation (Placement(transformation(extent={{6,28},{34,58}})));
 

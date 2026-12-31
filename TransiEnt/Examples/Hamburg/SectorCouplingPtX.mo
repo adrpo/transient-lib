@@ -466,7 +466,7 @@ model SectorCouplingPtX "Coupled electric, district heating and gas grids for Ha
     ntime=discretizePrediction.ntime,
     samplePeriod=discretizePrediction.samplePeriod,
     useVarLimits=true,
-    P_init(displayUnit="W") = P_init_set.k[simCenter.generationPark.isMOD],
+    P_init(each displayUnit="W") = P_init_set.k[simCenter.generationPark.isMOD],
     nVarLimits=size(simCenter.generationPark.isCHP, 1),
     iVarLimits=simCenter.generationPark.isCHP,
     startTime=60,

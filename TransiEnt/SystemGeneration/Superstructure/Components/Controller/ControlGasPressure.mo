@@ -46,7 +46,7 @@ model ControlGasPressure
 
   parameter Integer n_gasPortOut_split=1 annotation (Dialog(group="GasPortSplitter"));
   parameter Real splitRatio[max(1, n_gasPortOut_split)]={0.1} annotation (Dialog(group="GasPortSplitter"));
-  final parameter Real splitRatio_internal[max(1, n_gasPortOut_split)](fixed=false);
+  final parameter Real splitRatio_internal[max(1, n_gasPortOut_split)](each fixed=false);
 
   // _____________________________________________
   //

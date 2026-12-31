@@ -63,7 +63,7 @@ public
   //                   Complex Components
   // _____________________________________________
 
-  TransiEnt.Basics.Tables.GenericCombiTable1Ds charLine(relativepath="\\heat\\GasBoiler\\" + CharLineFileName, columns=if referenceNCV then {3} else {2}) annotation (Placement(transformation(extent={{-12,-10},{8,10}})));
+  TransiEnt.Basics.Tables.GenericCombiTable1Ds charLine(relativepath="heat/GasBoiler/" + CharLineFileName, columns=if referenceNCV then {3} else {2}) annotation (Placement(transformation(extent={{-12,-10},{8,10}})));
 equation
   connect(T_return, charLine.u) annotation (Line(
       points={{-104,0},{-14,0}},

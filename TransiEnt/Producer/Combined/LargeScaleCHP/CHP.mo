@@ -146,7 +146,7 @@ model CHP "Recommended model for large scale, combined heat and power plants wit
         extent={{-5,-5},{5,5}},
         rotation=0,
         origin={-72,107})));
-  Modelica.Blocks.Math.Sum P_limit[quantity](nin=2)          annotation (Placement(transformation(extent={{-24,98},{-12,110}})));
+  Modelica.Blocks.Math.Sum P_limit[quantity](each nin=2)          annotation (Placement(transformation(extent={{-24,98},{-12,110}})));
   TransiEnt.Consumer.Gas.GasConsumer_HFlow_NCV gasConsumer_HFlow_NCV(medium=medium_gas) if useGasPort == true annotation (Placement(transformation(extent={{34,60},{14,80}})));
 
 //protected

@@ -166,9 +166,9 @@ equation
   P_el_n_pl_electric =heatPump.P_el_n + params.Q_flow_n_peakunit/params.eta_peakunit;
   P_el_n =heatPump.P_el_n;
   SOC[1] = max(0, min(1, (Room.T - params.T_room_set + params.DTdb_heatpump/2)/(params.DTdb_heatpump)));
-  SOC[2] = max(0, min((Storage.T - T_stor_ref_min)/(T_stor_ref_max-T_stor_ref_min)));
+  SOC[2] = max(0, min(1, (Storage.T - T_stor_ref_min)/(T_stor_ref_max-T_stor_ref_min)));
   SOC_set[1] = 0.5;
-  SOC_set[2] = max(0, min((T_stor_set.y[1] - T_stor_ref_min)/(T_stor_ref_max-T_stor_ref_min)));
+  SOC_set[2] = max(0, min(1, (T_stor_set.y[1] - T_stor_ref_min)/(T_stor_ref_max-T_stor_ref_min)));
   Q_flow_demand = max(Q_flow_demand_small,wall_a.port_b.Q_flow);
 
   Q_flow_max =params.Q_flow_n_peakunit + heatPump.COP.y*heatPump.P_el_n;

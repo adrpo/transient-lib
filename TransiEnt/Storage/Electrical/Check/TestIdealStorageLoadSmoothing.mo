@@ -40,7 +40,7 @@ model TestIdealStorageLoadSmoothing "Example to evaluate self discharge time"
   TransiEnt.Components.Boundaries.Electrical.ActivePower.Power WindGenerator annotation (Placement(transformation(extent={{48,-2},{28,18}})));
   Modelica.Blocks.Math.Gain gain(k=-1) annotation (Placement(transformation(extent={{16,24},{24,32}})));
   Modelica.Blocks.Sources.RealExpression P_residual_smoothed(y=-ElectricGrid.epp.P) annotation (Placement(transformation(extent={{68,-12},{88,8}})));
-  LoadSmoothingElectricStorage Storage(redeclare TransiEnt.Components.Statistics.ConfigurationData.StorageCostSpecs.PumpStorage CostModel, StorageModelParams=TransiEnt.Storage.Electrical.Specifications.PumpedStorage(
+  LoadSmoothingElectricStorage Storage(redeclare model CostModel = TransiEnt.Components.Statistics.ConfigurationData.StorageCostSpecs.PumpStorage, StorageModelParams=TransiEnt.Storage.Electrical.Specifications.PumpedStorage(
         E_max=1e14,
         P_max_unload=900e6,
         P_max_load=90e6,

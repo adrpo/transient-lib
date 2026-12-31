@@ -393,7 +393,7 @@ model SectorCouplingPtH "Example of an electric generation park coupled with a d
     ntime=discretizePrediction.ntime,
     samplePeriod=discretizePrediction.samplePeriod,
     useVarLimits=true,
-    P_init(displayUnit="W") = P_init_set.k[simCenter.generationPark.isMOD],
+    P_init(each displayUnit="W") = P_init_set.k[simCenter.generationPark.isMOD],
     nVarLimits=size(simCenter.generationPark.isCHP, 1),
     iVarLimits=simCenter.generationPark.isCHP,
     startTime=60,

@@ -33,7 +33,7 @@ model MeritOrderActivation_Var1 "Merit Order Activation of Secondary Control Var
   // _____________________________________________
 
   extends Modelica.Blocks.Interfaces.DiscreteBlock(samplePeriod=60,startTime=60);
-  extends TransiEnt.Grid.Electrical.SecondaryControl.Activation.PartialActivationType(y(start=zeros(nout), fixed=true));
+  extends TransiEnt.Grid.Electrical.SecondaryControl.Activation.PartialActivationType(y(start=zeros(nout), each fixed=true));
 
   // _____________________________________________
   //

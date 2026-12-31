@@ -89,8 +89,8 @@ equation
 
   // Steady component balance - ideal mixing
   for j in 1:simCenter.fluid1.nc - 1 loop
-    xi_mix_supply[j] = (sum({max(waterPort_supply[i].m_flow, 1e-10)*inStream(waterPort_supply[i].xi_outflow[j]) for i in 1:n}) + sum({max(waterPort_supply_junc[i].m_flow, 1e-10)*inStream(waterPort_supply_junc[i].xi_outflow[j]) for i in 1:n_junc}))/(sum({max(waterPort_supply.m_flow[i], 1e-10) for i in 1:n}) + sum({max(waterPort_supply_junc.m_flow[i], 1e-10) for i in 1:n_junc}));
-    xi_mix_return[j] = (sum({max(waterPort_return[i].m_flow, 1e-10)*inStream(waterPort_return[i].xi_outflow[j]) for i in 1:n}) + sum({max(waterPort_return_junc[i].m_flow, 1e-10)*inStream(waterPort_return_junc[i].xi_outflow[j]) for i in 1:n_junc}))/(sum({max(waterPort_return.m_flow[i], 1e-10) for i in 1:n}) + sum({max(waterPort_return_junc.m_flow[i], 1e-10) for i in 1:n_junc}));
+    xi_mix_supply[j] = (sum({max(waterPort_supply[i].m_flow, 1e-10)*inStream(waterPort_supply[i].xi_outflow[j]) for i in 1:n}) + sum({max(waterPort_supply_junc[i].m_flow, 1e-10)*inStream(waterPort_supply_junc[i].xi_outflow[j]) for i in 1:n_junc}))/(sum({max(waterPort_supply[i].m_flow, 1e-10) for i in 1:n}) + sum({max(waterPort_supply_junc[i].m_flow, 1e-10) for i in 1:n_junc}));
+    xi_mix_return[j] = (sum({max(waterPort_return[i].m_flow, 1e-10)*inStream(waterPort_return[i].xi_outflow[j]) for i in 1:n}) + sum({max(waterPort_return_junc[i].m_flow, 1e-10)*inStream(waterPort_return_junc[i].xi_outflow[j]) for i in 1:n_junc}))/(sum({max(waterPort_return[i].m_flow, 1e-10) for i in 1:n}) + sum({max(waterPort_return_junc[i].m_flow, 1e-10) for i in 1:n_junc}));
   end for;
   for i in 1:n loop
     waterPort_supply[i].xi_outflow = xi_mix_supply;

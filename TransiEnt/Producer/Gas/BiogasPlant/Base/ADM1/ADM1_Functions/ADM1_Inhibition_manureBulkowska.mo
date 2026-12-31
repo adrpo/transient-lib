@@ -53,6 +53,7 @@ function ADM1_Inhibition_manureBulkowska
   //        Constants and Hidden Parameters
   // _____________________________________________
 
+protected
   replaceable Records.ADM1_parameters_manure_bulkowska parameters annotation (Placement(transformation(extent={{-8,-8},{12,12}})));
 
   final parameter ADM1_Units.ConcentrationCOD K_I_H2_c4=if operationMode == "thermophilic" then parameters.K_I_H2_c4_therm else parameters.K_I_H2_c4_meso "Inhibition Constant due to high Hydrogen Concentration affecting Valerate and Butyrate Degraders";
@@ -64,7 +65,6 @@ function ADM1_Inhibition_manureBulkowska
   //             Variable Declarations
   // _____________________________________________
 
-protected
   Real I_IN "Inhibtion due to Nitrogen-Defficiency";
   Real I_pH;
   Real I_pH_ac;

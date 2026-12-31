@@ -53,6 +53,7 @@ function ADM1_Inhibition_BSM2
   //        Constants and Hidden Parameters
   // _____________________________________________
 
+protected
   replaceable Records.ADM1_parameters_BSM2 parameters annotation (
     Dialog(group="Replaceable Components"),
     choicesAllMatching=true,
@@ -67,7 +68,6 @@ function ADM1_Inhibition_BSM2
   //             Variable Declarations
   // _____________________________________________
 
-protected
   Real I_IN "Inhibtion due to Nitrogen-Defficiency";
   Real I_pH;
   Real I_pH_ac;
